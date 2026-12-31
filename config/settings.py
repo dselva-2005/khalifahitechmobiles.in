@@ -92,6 +92,7 @@ INSTALLED_APPS = [
     "inventory",
     "rewards",
     "legacy_api",
+    "notifications",
 ]
 
 
@@ -238,3 +239,8 @@ MAILERS = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Web Push configuration
+VAPID_PUBLIC_KEY = os.getenv("VAPID_PUBLIC_KEY", "")
+VAPID_PRIVATE_KEY_B64 = os.getenv("VAPID_PRIVATE_KEY_B64", "")
+VAPID_CLAIMS_SUBJECT = os.getenv("VAPID_CLAIMS_SUBJECT","")

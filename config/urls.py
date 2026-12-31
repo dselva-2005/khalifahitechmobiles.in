@@ -14,9 +14,11 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import include, path, re_path
 
+from storefront import views as storefront_views
 from core import views as core_views
 from legacy_api import banner_views
 
@@ -27,16 +29,19 @@ urlpatterns = [
     path("admin/upload.html", core_views.admin_upload, name="admin-upload"),
     path("admin/inventory.html", core_views.admin_inventory, name="admin-inventory"),
     path("admin/banners.html", core_views.admin_banners, name="admin-banners"),
-
     # Django's built-in admin
     path("django-admin/", admin.site.urls),
-
     # APIs
     path("api/auth/", include("core.auth_urls")),
     path("api/stock/", include("inventory.urls")),
+    path("api/notifications/", include("notifications.urls")),
     re_path(r"^api/banners\.php$", banner_views.banners_api),
-
     # Public storefront
+    path(
+        "service-worker.js",
+        storefront_views.service_worker,
+        name="service-worker",
+    ),
     path("", include("storefront.urls")),
     path("rewards/", include("rewards.urls")),
 ]

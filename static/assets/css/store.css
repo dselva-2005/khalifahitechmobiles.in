@@ -1466,3 +1466,118 @@ input {
         padding-bottom: calc(80px + 16px);
     }
 }
+
+/* Push notification prompt */
+.push-prompt {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+    right: 16px;
+    z-index: 9996;
+    max-width: 420px;
+    margin-left: auto;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
+    animation: pushPromptIn 0.35s ease;
+}
+
+.push-prompt[hidden] {
+    display: none;
+}
+
+.push-prompt-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.push-prompt-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.push-prompt-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.push-prompt-text h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.push-prompt-text p {
+    margin-top: 3px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+.push-prompt-close {
+    align-self: flex-start;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: #64748b;
+    font-size: 1.4rem;
+}
+
+.push-prompt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.push-enable,
+.push-later {
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.push-enable {
+    flex: 1;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: #fff;
+}
+
+.push-later {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.push-prompt-status {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+@keyframes pushPromptIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 768px) {
+    .push-prompt {
+        bottom: 24px;
+        right: 24px;
+    }
+}

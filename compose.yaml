@@ -24,8 +24,8 @@ services:
       - django_data:/app/data
 
       # Persistent uploaded files, also accessible to host Apache
-      - ./uploads:/app/uploads:z
-      - ./webbanner:/app/webbanner:z
+      - ./static/uploads:/app/uploads:z
+      - ./static/webbanner:/app/webbanner:z
 
       # Apache can serve collected static files directly
       - ./staticfiles:/app/staticfiles:z
