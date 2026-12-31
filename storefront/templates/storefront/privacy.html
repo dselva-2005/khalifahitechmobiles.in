@@ -1,0 +1,100 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Khalifa Hi-Tech Mobiles</title>
+    <link rel="shortcut icon" href="{% static 'logo.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 18px;
+            font-family: 'Outfit', sans-serif;
+            color: #222;
+            background: #f7f8fa;
+            line-height: 1.7;
+        }
+        main {
+            max-width: 850px;
+            margin: auto;
+            padding: 32px;
+            background: white;
+            border-radius: 14px;
+        }
+        h1, h2 { color: #171717; }
+        h1 { margin-top: 0; }
+        a { color: #4f46e5; }
+        .logo { width: 75px; }
+        @media (max-width: 600px) {
+            main { padding: 22px; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <a href="{% url 'storefront:home' %}">
+        <img class="logo" src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles">
+    </a>
+
+    <h1>Privacy Policy</h1>
+    <p><strong>Khalifa Hi-Tech Mobiles</strong></p>
+    <p>Last updated: 31 December 2026</p>
+
+    <p>
+        This page explains how Khalifa Hi-Tech Mobiles handles information
+        when you visit our website or use our services.
+    </p>
+
+    <h2>Information We May Collect</h2>
+    <p>
+        Depending on the service you use, information may include your name,
+        mobile number, purchase details, loyalty programme activity and
+        information you voluntarily submit through our website.
+    </p>
+
+    <h2>How Information Is Used</h2>
+    <p>
+        Information may be used to provide requested services, process
+        purchases, manage loyalty points, communicate with customers and
+        respond to enquiries.
+    </p>
+
+    <h2>Third-Party Services</h2>
+    <p>
+        Our website may use third-party services for database infrastructure,
+        authentication, communications and other operational functions.
+        Those services may process information as required to provide their
+        functionality.
+    </p>
+
+    <h2>Data Security</h2>
+    <p>
+        We take reasonable steps to protect information. However, no
+        internet-based service can guarantee absolute security.
+    </p>
+
+    <h2>Data Deletion</h2>
+    <p>
+        You may request deletion of information associated with your account.
+        Please visit our
+        <a href="{% url 'storefront:delete_account' %}">account deletion page</a>
+        for instructions.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+        For privacy-related enquiries, contact Khalifa Hi-Tech Mobiles
+        through our
+        <a href="https://wa.me/7094020304" target="_blank" rel="noopener noreferrer">
+            official WhatsApp contact
+        </a>.
+    </p>
+
+    <p><a href="{% url 'storefront:home' %}">Back to home</a></p>
+</main>
+</body>
+</html>

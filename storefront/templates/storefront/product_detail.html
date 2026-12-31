@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Product Details | KHALIFA HI-TECH MOBILES</title>
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'logo.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/css/product.css' %}">
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="loader-spin"></div>
+    </div>
+
+    <a href="/rewards/" class="rewards-banner">
+        Check Your Reward Points &rarr;
+    </a>
+
+    <header class="header">
+        <div class="header-wrap">
+            <a href="/" class="logo-area">
+                <img src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles" class="logo-img">
+                <div class="logo-txt">KHALIFA HI-TECH MOBILES</div>
+            </a>
+            <div class="header-btns">
+                <div class="loc-wrapper">
+                    <button type="button" class="icon-btn" id="locBtn" aria-label="Store locations">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </button>
+                    <div class="loc-menu" id="locMenu">
+                        <a href="https://maps.app.goo.gl/9joLpVhkh3mtP3xs5" target="_blank" rel="noopener noreferrer" class="loc-link">
+                            <i class="fas fa-store"></i>Madurai
+                        </a>
+                        <a href="https://maps.app.goo.gl/7ADzwCSMPpVnbaDx7" target="_blank" rel="noopener noreferrer" class="loc-link">
+                            <i class="fas fa-store"></i>Melur
+                        </a>
+                        <a href="https://maps.app.goo.gl/FZUzeRi19Hnfmb2D8" target="_blank" rel="noopener noreferrer" class="loc-link">
+                            <i class="fas fa-store"></i>Natham
+                        </a>
+                        <a href="https://maps.app.goo.gl/BbTx18iHQRdLfZPH8" target="_blank" rel="noopener noreferrer" class="loc-link">
+                            <i class="fas fa-store"></i>Umachikulam
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="product-wrap" id="productWrap">
+                <div class="product-grid">
+                    <div class="gallery" id="gallery">
+                        <div class="main-img-wrap">
+                            <img src="{% static 'logo.png' %}" alt="Product" class="main-img" id="mainImg">
+                            <div class="slide-nav slide-prev" id="prevBtn">
+                                <i class="fas fa-chevron-left"></i>
+                            </div>
+                            <div class="slide-nav slide-next" id="nextBtn">
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+                        <div class="thumbs" id="thumbs"></div>
+                    </div>
+
+                    <div class="info">
+                        <h1 class="prod-name" id="prodName"></h1>
+
+                        <div class="variants-sec" id="variantsSec" hidden>
+                            <div class="variants-label">Select Variant</div>
+                            <div class="variants" id="variants"></div>
+                        </div>
+
+                        <div class="price-box">
+                            <div class="price" id="price"></div>
+                        </div>
+
+                        <button type="button" class="action-btn" id="enquireBtn">
+                            <i class="fab fa-whatsapp"></i>Enquire on WhatsApp
+                        </button>
+
+                        <div id="offerBox" hidden></div>
+
+                        <div class="section" id="emiSec" hidden>
+                            <h3 class="section-head">EMI Options</h3>
+                            <div class="emi-table-wrap">
+                                <table class="emi-table" id="emiTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Duration</th>
+                                            <th>Interest</th>
+                                            <th>Monthly</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            <div id="emiTerms"></div>
+                        </div>
+
+                        <div class="section" id="specsSec" hidden>
+                            <h3 class="section-head">Specifications</h3>
+                            <div class="specs" id="specs"></div>
+                        </div>
+
+                        <div class="section" id="descSec" hidden>
+                            <h3 class="section-head">Description</h3>
+                            <ul class="desc-list" id="descList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related" id="relatedSec" hidden>
+                <h2 class="related-head">You Might Also Like</h2>
+                <div class="related-grid" id="relatedGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fabs">
+        <a href="tel:7094020304" class="fab fab-ph" aria-label="Call us">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/7094020304" target="_blank" rel="noopener noreferrer" class="fab fab-wa" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/khalifahitechmobiles" target="_blank" rel="noopener noreferrer" class="fab fab-ig" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <div class="img-modal" id="imgModal">
+        <div class="img-modal-content">
+            <button type="button" class="img-close" id="imgClose" aria-label="Close image">&times;</button>
+            <img src="" alt="Full Image" id="modalImg">
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles" class="footer-logo">
+                    <h4>KHALIFA HI-TECH MOBILES</h4>
+                    <p class="footer-txt">Your trusted destination for the latest smartphones and gadgets with expert service.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Our Branches</h4>
+                    <div class="footer-links">
+                        <a href="https://maps.app.goo.gl/9joLpVhkh3mtP3xs5" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <i class="fas fa-map-marker-alt"></i>Madurai
+                        </a>
+                        <a href="https://maps.app.goo.gl/7ADzwCSMPpVnbaDx7" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <i class="fas fa-map-marker-alt"></i>Melur
+                        </a>
+                        <a href="https://maps.app.goo.gl/FZUzeRi19Hnfmb2D8" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <i class="fas fa-map-marker-alt"></i>Natham
+                        </a>
+                        <a href="https://maps.app.goo.gl/BbTx18iHQRdLfZPH8" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <i class="fas fa-map-marker-alt"></i>Umachikulam
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <div class="footer-links">
+                        <a href="tel:7094020304" class="footer-link">
+                            <i class="fas fa-phone"></i>+91 70940 20304
+                        </a>
+                        <a href="https://wa.me/7094020304" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <i class="fab fa-whatsapp"></i>WhatsApp Us
+                        </a>
+                        <a href="https://www.instagram.com/khalifahitechmobiles" target="_blank" rel="noopener noreferrer" class="footer-link">
+                            <i class="fab fa-instagram"></i>Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 KHALIFA HI-TECH MOBILES. All Rights Reserved.</p>
+                <a href="/privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'assets/js/product.js' %}"></script>
+</body>
+</html>

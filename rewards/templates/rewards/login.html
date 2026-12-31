@@ -1,0 +1,153 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards Login | Khalifa Hitech Mobiles</title>
+    <meta name="theme-color" content="#4f46e5">
+
+    <link rel="shortcut icon" type="image/png"
+          href="{% static 'rewards/logo.png' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'rewards/assets/css/portal.css' %}">
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="user-container card elevate fade-in">
+            <div class="brand">
+                <img src="{% static 'rewards/logo.png' %}"
+                     alt="Khalifa Hitech Mobiles"
+                     class="logo">
+
+                <div class="brand-text">
+                    <h1>Welcome back</h1>
+                    <p class="subtext">
+                        Sign in with your mobile number to view your loyalty points.
+                    </p>
+                </div>
+            </div>
+
+            <div id="message-area"
+                 class="message-area"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <form id="login-form" class="login-form"
+                  autocomplete="one-time-code">
+                {% csrf_token %}
+
+                <div id="mobile-section">
+                    <div class="form-group">
+                        <label for="mobile">Mobile number</label>
+
+                        <div class="field with-icon">
+                            <svg class="icon" aria-hidden="true"
+                                 viewBox="0 0 24 24" width="20" height="20"
+                                 fill="none" stroke="currentColor"
+                                 stroke-width="1.8">
+                                <rect x="7" y="2" width="10" height="20" rx="2" />
+                                <circle cx="12" cy="18" r="1" />
+                            </svg>
+
+                            <input
+                                type="tel"
+                                id="mobile"
+                                name="mobile"
+                                inputmode="numeric"
+                                pattern="[0-9]{10}"
+                                minlength="10"
+                                maxlength="10"
+                                placeholder="Enter 10-digit number"
+                                required
+                            >
+                        </div>
+
+                        <small class="help">
+                            Use your 10-digit mobile number registered with us.
+                        </small>
+                    </div>
+
+                    <button type="button" id="send-otp-btn"
+                            class="btn btn-primary">
+                        <span class="btn-label">Send OTP</span>
+                    </button>
+                </div>
+
+                <div id="otp-section" class="otp-section" hidden>
+                    <div class="form-group center">
+                        <h2 class="section-title">Verify OTP</h2>
+                        <p class="subtext">
+                            We sent a 4-digit code to
+                            <span id="masked-mobile"></span>
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="otp-1" class="sr-only">Enter OTP</label>
+
+                        <div class="otp-inputs" id="otp-inputs">
+                            <input class="otp-digit" id="otp-1"
+                                   type="text" inputmode="numeric"
+                                   pattern="[0-9]*" maxlength="1"
+                                   aria-label="Digit 1" required>
+
+                            <input class="otp-digit" id="otp-2"
+                                   type="text" inputmode="numeric"
+                                   pattern="[0-9]*" maxlength="1"
+                                   aria-label="Digit 2" required>
+
+                            <input class="otp-digit" id="otp-3"
+                                   type="text" inputmode="numeric"
+                                   pattern="[0-9]*" maxlength="1"
+                                   aria-label="Digit 3" required>
+
+                            <input class="otp-digit" id="otp-4"
+                                   type="text" inputmode="numeric"
+                                   pattern="[0-9]*" maxlength="1"
+                                   aria-label="Digit 4" required>
+                        </div>
+                    </div>
+
+                    <button type="button" id="verify-otp-btn"
+                            class="btn btn-primary">
+                        <span class="btn-label">Verify &amp; Login</span>
+                    </button>
+
+                    <div class="aux-actions">
+                        <button type="button" class="btn-link"
+                                id="change-number-btn">
+                            Change number
+                        </button>
+
+                        <span class="dot">&bull;</span>
+
+                        <button type="button" class="btn-link"
+                                id="resend-otp-btn" disabled>
+                            Resend OTP
+                            <span id="resend-timer">(30s)</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <footer class="page-footer">
+            <p>&copy; {% now "Y" %} Khalifa Hitech Mobiles</p>
+            <p>
+                <a href="/" class="btn-link">Back to Store</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="{% static 'rewards/assets/js/login.js' %}"></script>
+</body>
+</html>
+

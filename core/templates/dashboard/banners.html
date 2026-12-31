@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Banner Management</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/static/logo.png">
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <link rel="stylesheet" href="/static/assets/css/admin-forms.css">
+</head>
+<body class="banners-page">
+    <h1>Website Banner Management</h1>
+
+    <div class="banner-grid">
+        <div class="banner-card" id="card-banner1">
+            <h2>Banner 1</h2>
+            <div class="banner-image-wrapper">
+                <img id="banner1-img" src="" alt="Banner 1 Preview" class="banner-image placeholder">
+            </div>
+            <form class="upload-form" data-banner-id="banner1">
+                <input type="file" name="bannerImage" class="file-input" accept="image/jpeg,image/png,image/webp,image/gif">
+                <input type="hidden" name="banner_id" value="banner1">
+                <button type="submit" class="upload-button">Replace Image</button>
+            </form>
+            <p class="banner-status"></p>
+        </div>
+
+        <div class="banner-card" id="card-banner2">
+            <h2>Banner 2</h2>
+            <div class="banner-image-wrapper">
+                <img id="banner2-img" src="" alt="Banner 2 Preview" class="banner-image placeholder">
+            </div>
+            <form class="upload-form" data-banner-id="banner2">
+                <input type="file" name="bannerImage" class="file-input" accept="image/jpeg,image/png,image/webp,image/gif">
+                <input type="hidden" name="banner_id" value="banner2">
+                <button type="submit" class="upload-button">Replace Image</button>
+            </form>
+            <p class="banner-status"></p>
+        </div>
+
+        <div class="banner-card" id="card-banner3">
+            <h2>Banner 3</h2>
+            <div class="banner-image-wrapper">
+                <img id="banner3-img" src="" alt="Banner 3 Preview" class="banner-image placeholder">
+            </div>
+            <form class="upload-form" data-banner-id="banner3">
+                <input type="file" name="bannerImage" class="file-input" accept="image/jpeg,image/png,image/webp,image/gif">
+                <input type="hidden" name="banner_id" value="banner3">
+                <button type="submit" class="upload-button">Replace Image</button>
+            </form>
+            <p class="banner-status"></p>
+        </div>
+    </div>
+
+    <script src="/static/assets/js/csrf.js"></script>
+    <script src="/static/assets/js/banner-manage.js"></script>
+</body>
+</html>

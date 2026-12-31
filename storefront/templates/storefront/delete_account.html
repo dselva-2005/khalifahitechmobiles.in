@@ -1,0 +1,58 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion | Khalifa Hi-Tech Mobiles</title>
+    <link rel="shortcut icon" href="{% static 'logo.png' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 24px;
+            line-height: 1.6;
+        }
+        main {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 28px;
+            background: white;
+            border-radius: 12px;
+        }
+        a { color: #4f46e5; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Account Deletion Request</h1>
+
+    <p>
+        If you wish to delete your Khalifa Hi-Tech Mobiles rewards account
+        and associated personal information, you can submit a request
+        through our official contact channel.
+    </p>
+
+    <h2>How to request deletion</h2>
+    <ol>
+        <li>Contact us using the WhatsApp link below.</li>
+        <li>Identify the mobile number registered with your rewards account.</li>
+        <li>Clearly state that you want your account and associated personal information deleted.</li>
+    </ol>
+
+    <p>
+        We may need to verify your identity before processing the request.
+        Certain information may need to be retained where legally required.
+    </p>
+
+    <p>
+        <a href="https://wa.me/7094020304" target="_blank" rel="noopener noreferrer">
+            Submit an account deletion request
+        </a>
+    </p>
+
+    <p><a href="{% url 'storefront:home' %}">Back to home</a></p>
+</main>
+</body>
+</html>

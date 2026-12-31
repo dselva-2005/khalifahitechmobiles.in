@@ -1,0 +1,286 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+    <title>Khalifa Hitech Mobiles</title>
+
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'logo.png' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'assets/css/store.css' %}">
+</head>
+
+<body>
+    <div class="splash" id="splash">
+        <div class="splash-content">
+            <img src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles" class="splash-logo">
+            <div class="splash-title">KHALIFA HI-TECH MOBILES</div>
+            <div class="splash-sub">Your Trusted Mobile Store</div>
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+
+    <a href="{% url 'rewards:home' %}" class="rewards-banner">
+        Check Your Reward Points &rarr;
+    </a>
+
+    <header class="header">
+        <div class="header-wrap">
+            <div class="header-top">
+                <a href="{% url 'storefront:home' %}" class="logo-area">
+                    <img src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles" class="logo-img">
+                    <div class="logo-text">KHALIFA HI-TECH MOBILES</div>
+                </a>
+
+                <div class="header-actions">
+                    <div class="location-wrapper">
+                        <button type="button" class="header-btn" id="locBtn" aria-label="Store locations">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </button>
+
+                        <div class="location-menu" id="locMenu">
+                            <a href="https://maps.app.goo.gl/9joLpVhkh3mtP3xs5" target="_blank" rel="noopener noreferrer" class="location-link">
+                                <i class="fas fa-store"></i>Madurai
+                            </a>
+                            <a href="https://maps.app.goo.gl/7ADzwCSMPpVnbaDx7" target="_blank" rel="noopener noreferrer" class="location-link">
+                                <i class="fas fa-store"></i>Melur
+                            </a>
+                            <a href="https://maps.app.goo.gl/FZUzeRi19Hnfmb2D8" target="_blank" rel="noopener noreferrer" class="location-link">
+                                <i class="fas fa-store"></i>Natham
+                            </a>
+                            <a href="https://maps.app.goo.gl/BbTx18iHQRdLfZPH8" target="_blank" rel="noopener noreferrer" class="location-link">
+                                <i class="fas fa-store"></i>Umachikulam
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" class="search-field" id="searchField" placeholder="Search products...">
+                <i class="fas fa-search search-icon"></i>
+                <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="banner-wrap">
+            <div class="banner-track" id="bannerTrack"></div>
+            <div class="banner-dots" id="bannerDots"></div>
+        </div>
+    </section>
+
+    <main class="content">
+        <div class="mobile-filters">
+            <div class="filter-group">
+                <div class="filter-label">Category</div>
+                <div class="filter-list" id="catMobile"></div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-label">Brand</div>
+                <div class="filter-list" id="brandMobile"></div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Category</div>
+                    <div class="sidebar-options" id="catDesktop"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Brand</div>
+                    <div class="sidebar-options" id="brandDesktop"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Sort By</div>
+                    <div class="sidebar-options">
+                        <div class="sidebar-option active" data-sort="new">What's New</div>
+                        <div class="sidebar-option" data-sort="priceLow">Price: Low to High</div>
+                        <div class="sidebar-option" data-sort="priceHigh">Price: High to Low</div>
+                        <div class="sidebar-option" data-sort="discount">Discount</div>
+                        <div class="sidebar-option" data-sort="">Default</div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="products" id="products"></div>
+        </div>
+
+        <section class="about">
+            <div class="about-grid">
+                <div class="about-img-wrap">
+                    <img src="{% static 'logo.png' %}" alt="About Khalifa Hi-Tech Mobiles" class="about-img">
+                </div>
+
+                <div>
+                    <h2 class="about-title">About Us</h2>
+                    <p class="about-text">
+                        KHALIFA HI-TECH MOBILES is your trusted destination for the latest smartphones, gadgets, and accessories. We are committed to providing top-tier products and exceptional customer service.
+                    </p>
+
+                    <div class="about-items">
+                        <div class="about-item">
+                            <div class="about-icon"><i class="fas fa-tags"></i></div>
+                            <div class="about-info">
+                                <div class="about-heading">Competitive Prices</div>
+                                <div class="about-desc">Best deals on top mobile brands</div>
+                            </div>
+                        </div>
+
+                        <div class="about-item">
+                            <div class="about-icon"><i class="fas fa-headset"></i></div>
+                            <div class="about-info">
+                                <div class="about-heading">Expert Support</div>
+                                <div class="about-desc">Knowledgeable team to help you</div>
+                            </div>
+                        </div>
+
+                        <div class="about-item">
+                            <div class="about-icon"><i class="fas fa-store"></i></div>
+                            <div class="about-info">
+                                <div class="about-heading">Multiple Locations</div>
+                                <div class="about-desc">Madurai, Melur, Natham, and Umachikulam</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles" class="footer-logo">
+                <h4>KHALIFA HI-TECH MOBILES</h4>
+                <p class="footer-txt">Your trusted destination for the latest smartphones and gadgets with expert service.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Our Branches</h4>
+                <div class="footer-links">
+                    <a href="https://maps.app.goo.gl/9joLpVhkh3mtP3xs5" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <div class="footer-link-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <span>Madurai</span>
+                    </a>
+                    <a href="https://maps.app.goo.gl/7ADzwCSMPpVnbaDx7" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <div class="footer-link-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <span>Melur</span>
+                    </a>
+                    <a href="https://maps.app.goo.gl/FZUzeRi19Hnfmb2D8" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <div class="footer-link-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <span>Natham</span>
+                    </a>
+                    <a href="https://maps.app.goo.gl/BbTx18iHQRdLfZPH8" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <div class="footer-link-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <span>Umachikulam</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <div class="footer-links">
+                    <a href="tel:7094020304" class="footer-link">
+                        <div class="footer-link-icon"><i class="fas fa-phone"></i></div>
+                        <span>+91 70940 20304</span>
+                    </a>
+                    <a href="https://wa.me/7094020304" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <div class="footer-link-icon"><i class="fab fa-whatsapp"></i></div>
+                        <span>WhatsApp Us</span>
+                    </a>
+                    <a href="https://www.instagram.com/khalifahitechmobiles" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <div class="footer-link-icon"><i class="fab fa-instagram"></i></div>
+                        <span>Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 KHALIFA HI-TECH MOBILES. All Rights Reserved.</p>
+            <div class="footer-legal">
+                <a href="{% url 'storefront:privacy' %}">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <nav class="nav-bottom">
+        <div class="nav-item" data-modal="sort">
+            <i class="fas fa-sort-amount-down"></i>Sort
+        </div>
+        <div class="nav-item" data-modal="category">
+            <i class="fas fa-th-large"></i>Category
+        </div>
+    </nav>
+
+    <div class="fabs">
+        <a href="tel:7094020304" class="fab fab-ph" aria-label="Call us">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/7094020304" target="_blank" rel="noopener noreferrer" class="fab fab-wa" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/khalifahitechmobiles" target="_blank" rel="noopener noreferrer" class="fab fab-ig" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <button type="button" class="install-bar" id="installBar">
+        <i class="fas fa-download"></i>
+        <span>Install App for better experience</span>
+    </button>
+
+    <div class="modal" id="sortModal">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div class="modal-title">Sort By</div>
+                <button type="button" class="modal-close" data-close="sort">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-item active" data-sort="new">What's New</div>
+                <div class="modal-item" data-sort="priceLow">Price: Low to High</div>
+                <div class="modal-item" data-sort="priceHigh">Price: High to Low</div>
+                <div class="modal-item" data-sort="discount">Discount</div>
+                <div class="modal-item" data-sort="">Default</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="categoryModal">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div class="modal-title">Select Category</div>
+                <button type="button" class="modal-close" data-close="category">&times;</button>
+            </div>
+            <div class="modal-body" id="catModalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="brandModal">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div class="modal-title">Select Brand</div>
+                <button type="button" class="modal-close" data-close="brand">&times;</button>
+            </div>
+            <div class="modal-body" id="brandModalBody"></div>
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/store.js' %}"></script>
+</body>
+</html>

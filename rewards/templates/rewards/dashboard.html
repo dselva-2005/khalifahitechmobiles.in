@@ -1,0 +1,275 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Rewards Dashboard | Khalifa Hitech Mobiles</title>
+    <meta name="theme-color" content="#4f46e5">
+
+    <link rel="shortcut icon" type="image/png"
+          href="{% static 'rewards/logo.png' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{% static 'rewards/assets/css/portal.css' %}">
+
+    <script defer
+            src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+</head>
+
+<body>
+    <div class="page-wrap">
+        <div class="user-container card elevate fade-in">
+
+            <a href="{% url 'rewards:logout' %}"
+               class="logout-icon-btn"
+               id="logout-link">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+
+                <span>Logout</span>
+            </a>
+
+            <div class="brand compact pop-in">
+                <img src="{% static 'rewards/logo.png' %}"
+                     alt="Khalifa Hitech Mobiles"
+                     class="logo" loading="lazy">
+            </div>
+
+            <p class="greeting">
+                Hello, <strong>{{ customer.name }}</strong>
+            </p>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Mobile</span>
+                    <span class="info-value">
+                        {{ customer.customer_number }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="loyalty-info-block">
+                <div class="metric">
+                    <div class="metric-value"
+                         id="points-value"
+                         data-target="{{ customer.total_reward_points|default:0 }}">
+                        0
+                    </div>
+                    <p class="metric-label">Points</p>
+                </div>
+
+                <div id="qr-code-container"
+                     data-mobile="{{ customer.customer_number }}">
+                </div>
+
+                <p class="redeem-info">
+                    Scan at store to redeem points.
+                </p>
+            </div>
+
+            {% if coupons %}
+            <div class="coupons-section">
+                <h3 class="coupons-heading">My Coupons</h3>
+
+                <div class="coupon-grid">
+                    {% for coupon in coupons %}
+                    <div
+                        class="coupon-card"
+                        data-title="{{ coupon.coupon_type|cut:'_'|escape }}"
+                        data-qr="{{ coupon.unique_qr_string|escape }}"
+                        data-expiry="{{ coupon.expiry_date|date:'Y-m-d' }}"
+                    >
+                        <img
+                            src="{% static coupon.display.image %}"
+                            alt="{{ coupon.coupon_type|cut:'_' }}"
+                            class="cpn-img"
+                            loading="lazy"
+                        >
+
+                        <div class="cpn-body">
+                            <div class="cpn-info-block">
+                                <span class="cpn-title">
+                                    {{ coupon.coupon_type|cut:'_' }}
+                                </span>
+
+                                <div class="cpn-details">
+                                    <span class="cpn-amt">
+                                        {{ coupon.display.amount }}
+                                    </span>
+
+                                    <span class="cpn-min">
+                                        {{ coupon.display.minimum }}
+                                    </span>
+                                </div>
+
+                                <span class="cpn-exp">
+                                    Valid till:
+                                    {{ coupon.expiry_date|date:"d M, Y" }}
+                                </span>
+                            </div>
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="24" height="24" fill="none"
+                                 stroke="#9ca3af" viewBox="0 0 24 24"
+                                 stroke-width="2">
+                                <path stroke-linecap="round"
+                                      stroke-linejoin="round"
+                                      d="M9 5l7 7-7 7" />
+                            </svg>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="branches-container card elevate fade-in">
+            <h2 class="branches-title">Our Branches</h2>
+
+            <div class="branch-list">
+                <div class="branch-item reveal">
+                    <h4>Main Branch (Simmakkal)</h4>
+                    <p>
+                        157/1, Vakkil New St, opp. Harish Bakery,
+                        Simmakkal, Madurai Main, Madurai,
+                        Tamil Nadu 625001
+                    </p>
+
+                    <div class="branch-actions">
+                        <a href="tel:+917094636465"
+                           class="branch-action-btn call"
+                           aria-label="Call Madurai">Call</a>
+
+                        <a href="https://wa.me/917094636465"
+                           target="_blank" rel="noopener noreferrer"
+                           class="branch-action-btn whatsapp"
+                           aria-label="WhatsApp Madurai">WA</a>
+                    </div>
+                </div>
+
+                <div class="branch-item reveal">
+                    <h4>Natham Branch</h4>
+                    <p>139, Kottampatti Rd, Natham, Tamil Nadu 624401</p>
+
+                    <div class="branch-actions">
+                        <a href="tel:+917092636465"
+                           class="branch-action-btn call"
+                           aria-label="Call Natham">Call</a>
+
+                        <a href="https://wa.me/917092636465"
+                           target="_blank" rel="noopener noreferrer"
+                           class="branch-action-btn whatsapp"
+                           aria-label="WhatsApp Natham">WA</a>
+                    </div>
+                </div>
+
+                <div class="branch-item reveal">
+                    <h4>Melur Branch</h4>
+                    <p>
+                        50, Trichy - Madurai Hwy, opp. Thangamayil,
+                        Melur, Tamil Nadu 625106
+                    </p>
+
+                    <div class="branch-actions">
+                        <a href="tel:+917094141516"
+                           class="branch-action-btn call"
+                           aria-label="Call Melur">Call</a>
+
+                        <a href="https://wa.me/917094141516"
+                           target="_blank" rel="noopener noreferrer"
+                           class="branch-action-btn whatsapp"
+                           aria-label="WhatsApp Melur">WA</a>
+                    </div>
+                </div>
+
+                <div class="branch-item reveal">
+                    <h4>Umachikulam Branch</h4>
+                    <p>
+                        No 321, Natham Rd, Vijaynagar, Tiruppalai,
+                        Umachikulam, Tamil Nadu 625014
+                    </p>
+
+                    <div class="branch-actions">
+                        <a href="tel:+917094636465"
+                           class="branch-action-btn call"
+                           aria-label="Call Umachikulam">Call</a>
+
+                        <a href="https://wa.me/917094636465"
+                           target="_blank" rel="noopener noreferrer"
+                           class="branch-action-btn whatsapp"
+                           aria-label="WhatsApp Umachikulam">WA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <p>&copy; {% now "Y" %} Khalifa Hitech Mobiles</p>
+            <p>
+                <a href="/" class="btn-link">Back to Store</a>
+            </p>
+        </footer>
+    </div>
+
+    <div class="fab-stack">
+        <a href="https://www.instagram.com/khalifahitechmobiles"
+           target="_blank" rel="noopener noreferrer"
+           class="fab-button fab-instagram"
+           aria-label="Instagram">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2">
+
+                <rect x="2" y="2" width="20" height="20"
+                      rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8
+                         4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5"
+                      x2="17.51" y2="6.5"></line>
+            </svg>
+        </a>
+    </div>
+
+    <div id="coupon-modal" hidden>
+        <div id="coupon-modal-box">
+            <h3 id="modal-coupon-title"></h3>
+
+            <p class="modal-valid">
+                Valid till: <strong id="modal-coupon-date"></strong>
+            </p>
+
+            <div id="modal-coupon-qr"></div>
+
+            <p class="modal-hint">
+                Show this QR code at the counter
+            </p>
+
+            <button type="button" class="cls-btn"
+                    id="modal-close-btn">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script src="{% static 'rewards/assets/js/dashboard.js' %}"></script>
+</body>
+</html>
+
