@@ -281,6 +281,60 @@
         </div>
     </div>
 
+    <!-- Push notification prompt -->
+    <div
+        class="push-prompt"
+        id="pushPrompt"
+        role="region"
+        aria-labelledby="pushPromptTitle"
+        hidden
+    >
+        <div class="push-prompt-content">
+            <div class="push-prompt-icon">
+                <i class="fas fa-bell"></i>
+            </div>
+
+            <div class="push-prompt-text">
+                <h3 id="pushPromptTitle">Stay Updated!</h3>
+                <p>
+                    Enable notifications to receive the latest offers,
+                    product updates, and announcements from Khalifa Hi-Tech Mobiles.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="push-prompt-close"
+                id="pushPromptClose"
+                aria-label="Dismiss notification prompt"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div class="push-prompt-actions">
+            <button type="button" class="push-enable" id="enablePushButton">
+                <i class="fas fa-bell"></i>
+                Enable Notifications
+            </button>
+
+            <button type="button" class="push-later" id="laterPushButton">
+                Not Now
+            </button>
+        </div>
+
+        <p
+            class="push-prompt-status"
+            id="pushPromptStatus"
+            role="status"
+            aria-live="polite"
+        ></p>
+    </div>
+
+    <!-- Existing storefront functionality -->
     <script src="{% static 'assets/js/store.js' %}"></script>
+
+    <!-- Browser push notification functionality -->
+    <script src="{% static 'assets/js/push-notifications.js' %}"></script>
 </body>
 </html>

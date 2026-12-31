@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +7,8 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <link rel="manifest" href="manifest.json">
     <link rel="shortcut icon" type="image/x-icon" href="/static/logo.png">
+    <link rel="manifest" href="{% static 'manifest.json' %}">
     <title>Stock Management Dashboard</title>
     <link rel="stylesheet" href="/static/assets/css/admin.css">
 </head>

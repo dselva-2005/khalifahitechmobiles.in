@@ -1,5 +1,10 @@
 self.addEventListener("push", event => {
-    if (!event.data) return;
+    console.log("[Push SW] Push event received");
+
+    if (!event.data) {
+        console.warn("[Push SW] No payload received");
+        return;
+    }
 
     let payload;
 
@@ -11,6 +16,8 @@ self.addEventListener("push", event => {
             body: event.data.text(),
         };
     }
+
+    console.log("[Push SW] Payload:", payload);
 
     const title = payload.title || "Khalifa Hi-Tech Mobiles";
 
@@ -25,6 +32,8 @@ self.addEventListener("push", event => {
 
     event.waitUntil(
         self.registration.showNotification(title, options)
+            .then(() => console.log("[Push SW] Notification displayed"))
+            .catch(error => console.error("[Push SW] Display failed:", error))
     );
 });
 
@@ -36,9 +45,7 @@ self.addEventListener("notificationclick", event => {
         self.location.origin
     );
 
-    if (targetUrl.origin !== self.location.origin) {
-        return;
-    }
+    if (targetUrl.origin !== self.location.origin) return;
 
     event.waitUntil(
         clients.matchAll({

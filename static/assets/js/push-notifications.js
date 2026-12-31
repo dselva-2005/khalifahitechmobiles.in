@@ -1,4 +1,3 @@
-
 (() => {
     const CONFIG_URL = "/api/notifications/config/";
     const SUBSCRIBE_URL = "/api/notifications/subscribe/";
@@ -42,6 +41,20 @@
         hidePrompt();
     }
 
+    function getCookie(name) {
+        const cookies = document.cookie.split(";");
+
+        for (const cookie of cookies) {
+            const [key, ...value] = cookie.trim().split("=");
+
+            if (key === name) {
+                return decodeURIComponent(value.join("="));
+            }
+        }
+
+        return null;
+    }
+
     function urlBase64ToUint8Array(base64String) {
         const padding = "=".repeat(
             (4 - base64String.length % 4) % 4
@@ -59,18 +72,40 @@
         );
     }
 
+    async function parseResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+
+        if (!contentType.includes("application/json")) {
+            const responseText = await response.text();
+
+            throw new Error(
+                `Server returned a non-JSON response (HTTP ${response.status}).`
+            );
+        }
+
+        return response.json();
+    }
+
     async function saveSubscription(subscription) {
+        const csrfToken = getCookie("csrftoken");
+
+        if (!csrfToken) {
+            throw new Error("CSRF token not found. Refresh the page and try again.");
+        }
+
         const response = await fetch(SUBSCRIBE_URL, {
             method: "POST",
+            credentials: "same-origin",
             headers: {
                 "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken,
             },
             body: JSON.stringify({
                 subscription: subscription.toJSON(),
             }),
         });
 
-        const result = await response.json();
+        const result = await parseResponse(response);
 
         if (!response.ok || !result.success) {
             throw new Error(
@@ -82,8 +117,11 @@
     }
 
     async function loadConfiguration() {
-        const response = await fetch(CONFIG_URL);
-        const result = await response.json();
+        const response = await fetch(CONFIG_URL, {
+            credentials: "same-origin",
+        });
+
+        const result = await parseResponse(response);
 
         if (!response.ok || !result.success || !result.public_key) {
             throw new Error(
@@ -128,6 +166,7 @@
             }
 
             showPrompt();
+
         } catch (error) {
             console.error("Push initialization failed:", error);
             showPrompt("Notifications are temporarily unavailable.");
@@ -143,7 +182,6 @@
                 throw new Error("Notification service is not ready.");
             }
 
-            // Call directly from the user's click handler.
             if (Notification.permission === "default") {
                 const permissionPromise =
                     Notification.requestPermission();
@@ -158,7 +196,9 @@
             }
 
             if (Notification.permission !== "granted") {
-                throw new Error("Notifications are blocked by your browser.");
+                throw new Error(
+                    "Notifications are blocked by your browser."
+                );
             }
 
             let subscription =
@@ -184,7 +224,6 @@
 
         } catch (error) {
             console.error("Push subscription failed:", error);
-
             elements.status.textContent = error.message;
 
         } finally {
