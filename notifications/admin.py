@@ -1,5 +1,6 @@
 
 from django.contrib import admin, messages
+from core.admin_site import admin_site
 from django.db import transaction
 from django.db.models import Count, Q
 
@@ -10,8 +11,30 @@ from notifications.models import (
 )
 
 
-@admin.register(Notification)
-class NotificationAdmin(admin.ModelAdmin):
+class AllowlistedModelAdmin(admin.ModelAdmin):
+    """
+    Model permissions for users admitted by SecureAdminSite.
+    Individual admins can restrict operations further.
+    """
+
+    def has_module_permission(self, request):
+        return self.admin_site.has_permission(request)
+
+    def has_view_permission(self, request, obj=None):
+        return self.admin_site.has_permission(request)
+
+    def has_add_permission(self, request):
+        return self.admin_site.has_permission(request)
+
+    def has_change_permission(self, request, obj=None):
+        return self.admin_site.has_permission(request)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Notification, site=admin_site)
+class NotificationAdmin(AllowlistedModelAdmin):
     list_display = (
         "title",
         "status",
@@ -155,8 +178,12 @@ class NotificationAdmin(admin.ModelAdmin):
             )
 
 
-@admin.register(PushSubscription)
-class PushSubscriptionAdmin(admin.ModelAdmin):
+@admin.register(PushSubscription, site=admin_site)
+class PushSubscriptionAdmin(AllowlistedModelAdmin):
+
+    def has_add_permission(self, request):
+        return False
+
     list_display = (
         "id",
         "endpoint_preview",
@@ -189,8 +216,12 @@ class PushSubscriptionAdmin(admin.ModelAdmin):
         return obj.endpoint[:65] + "..."
 
 
-@admin.register(NotificationDelivery)
-class NotificationDeliveryAdmin(admin.ModelAdmin):
+@admin.register(NotificationDelivery, site=admin_site)
+class NotificationDeliveryAdmin(AllowlistedModelAdmin):
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
     list_display = (
         "notification",
         "subscription",

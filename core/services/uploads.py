@@ -1,4 +1,4 @@
-
+import warnings
 import os
 import re
 import secrets
@@ -22,6 +22,132 @@ ALLOWED_FORMATS = {
 class UploadError(ValueError):
     """Raised when an uploaded image is invalid or cannot be saved."""
 
+def validate_uploaded_image(uploaded_file, extension, max_pixels=None):
+    expected_extensions = {
+        "JPEG": {"jpg", "jpeg"},
+        "PNG": {"png"},
+        "GIF": {"gif"},
+        "WEBP": {"webp"},
+    }
+
+    if max_pixels is None:
+        max_pixels = int(
+            os.getenv("UPLOAD_MAX_PIXELS", "40000000")
+        )
+
+    try:
+        uploaded_file.seek(0)
+
+        with warnings.catch_warnings():
+            warnings.simplefilter(
+                "error",
+                Image.DecompressionBombWarning,
+            )
+
+            with Image.open(uploaded_file) as image:
+                image_format = image.format
+                width, height = image.size
+
+                if width <= 0 or height <= 0:
+                    raise UploadError("Invalid image dimensions.")
+
+                if width * height > max_pixels:
+                    raise UploadError(
+                        "Image dimensions exceed the allowed limit."
+                    )
+
+                if extension not in expected_extensions.get(
+                    image_format, set()
+                ):
+                    raise UploadError(
+                        "Uploaded file is not a valid image."
+                    )
+
+                image.verify()
+
+    except UploadError:
+        raise
+
+    except (
+        UnidentifiedImageError,
+        Image.DecompressionBombError,
+        Image.DecompressionBombWarning,
+        OSError,
+        ValueError,
+        SyntaxError,
+    ) as exc:
+        raise UploadError(
+            "Uploaded file is not a valid image."
+        ) from exc
+
+    finally:
+        uploaded_file.seek(0)
+
+def resolve_local_upload(image_url, request, directory, relative_directory):
+    if not image_url:
+        return None
+
+    try:
+        parsed = urlsplit(image_url)
+
+        if parsed.scheme not in {"http", "https"}:
+            return None
+
+        if parsed.username or parsed.password:
+            return None
+
+        allowed_hosts = {
+            request.get_host().lower(),
+        }
+
+        app_url = os.getenv("APP_URL", "").strip()
+
+        if app_url:
+            configured_host = urlsplit(app_url).netloc.lower()
+            if configured_host:
+                allowed_hosts.add(configured_host)
+
+        if parsed.netloc.lower() not in allowed_hosts:
+            return None
+
+        decoded_path = unquote(parsed.path)
+
+        if "\\" in decoded_path or "\x00" in decoded_path:
+            return None
+
+        expected_prefix = f"/{relative_directory}/"
+
+        if not decoded_path.startswith(expected_prefix):
+            return None
+
+        filename = decoded_path[len(expected_prefix):]
+
+        if (
+            not filename
+            or "/" in filename
+            or filename in {".", ".."}
+        ):
+            return None
+
+        base_directory = Path(directory).resolve()
+        candidate = base_directory / filename
+
+        # Never follow symlinks, even when they point inside this directory.
+        if candidate.is_symlink():
+            return None
+
+        target = candidate.resolve(strict=True)
+
+        if target.parent != base_directory:
+            return None
+
+        if not target.is_file():
+            return None
+
+        return target
+
+    except (ValueError, OSError):
+        return None
 
 class ImageUploadService:
     def __init__(self):
@@ -59,31 +185,7 @@ class ImageUploadService:
 
 
     def _validate_image(self, uploaded_file, extension):
-        try:
-            uploaded_file.seek(0)
-
-            with Image.open(uploaded_file) as image:
-                image_format = image.format
-                image.verify()
-
-            uploaded_file.seek(0)
-
-        except (UnidentifiedImageError, OSError, ValueError) as exc:
-            raise UploadError(
-                "Uploaded file is not a valid image."
-            ) from exc
-
-        expected_extensions = {
-            "JPEG": {"jpg", "jpeg"},
-            "PNG": {"png"},
-            "GIF": {"gif"},
-            "WEBP": {"webp"},
-        }
-
-        if extension not in expected_extensions.get(image_format, set()):
-            raise UploadError(
-                "Uploaded file is not a valid image."
-            )
+        validate_uploaded_image(uploaded_file, extension)
 
     def save_image(self, uploaded_file, request, prefix="img"):
         if uploaded_file is None:
@@ -102,6 +204,9 @@ class ImageUploadService:
             raise UploadError("Unsupported image extension.")
 
         self._validate_image(uploaded_file, extension)
+
+        destination = None
+        file_created = False
 
         try:
             self.directory.mkdir(parents=True, exist_ok=True)
@@ -125,6 +230,8 @@ class ImageUploadService:
             destination = self.directory / filename
 
             with destination.open("xb") as destination_file:
+                file_created = True
+
                 for chunk in uploaded_file.chunks():
                     destination_file.write(chunk)
 
@@ -132,8 +239,9 @@ class ImageUploadService:
 
         except UploadError:
             raise
+
         except OSError as exc:
-            if "destination" in locals():
+            if file_created and destination is not None:
                 destination.unlink(missing_ok=True)
 
             raise UploadError(
@@ -151,43 +259,15 @@ class ImageUploadService:
             "url": public_url,
         }
 
-
     def delete_by_url(self, image_url, request):
-        if not image_url:
-            return False
+        target = resolve_local_upload(
+            image_url,
+            request,
+            self.directory,
+            self.relative_directory,
+        )
 
-        parsed = urlsplit(image_url)
-
-        allowed_hosts = {
-            request.get_host().lower(),
-        }
-
-        app_url = os.getenv("APP_URL", "").strip()
-
-        if app_url:
-            configured_host = urlsplit(app_url).netloc.lower()
-            if configured_host:
-                allowed_hosts.add(configured_host)
-
-        if parsed.netloc.lower() not in allowed_hosts:
-            return False
-
-        expected_prefix = f"/{self.relative_directory}/"
-
-        if not parsed.path.startswith(expected_prefix):
-            return False
-
-        filename = Path(unquote(parsed.path)).name
-
-        if not filename or filename in {".", ".."}:
-            return False
-
-        target = (self.directory / filename).resolve()
-
-        if target.parent != self.directory:
-            return False
-
-        if not target.is_file():
+        if target is None:
             return False
 
         try:
@@ -195,6 +275,5 @@ class ImageUploadService:
             return True
         except OSError:
             return False
-
 
 image_uploads = ImageUploadService()

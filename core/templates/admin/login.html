@@ -1,0 +1,54 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Login</title>
+    <link rel="shortcut icon" href="/static/logo.png">
+    <link rel="stylesheet" href="{% static 'assets/css/admin.css' %}">
+</head>
+<body>
+    <div id="login-container">
+        <div id="login-form-wrapper">
+            <img
+                src="/static/logo.png"
+                alt="Khalifa Hi-Tech Mobiles"
+                class="login-logo"
+            >
+
+            <h2>Administrator Login</h2>
+
+            <form id="login-form">
+                {% csrf_token %}
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="login-submit">Login</button>
+
+                <div id="login-error" class="error-message" hidden></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'assets/js/admin-login.js' %}"></script>
+</body>
+</html>
+

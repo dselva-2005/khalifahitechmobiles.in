@@ -1,0 +1,125 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div id="content-main">
+  <div class="module">
+    <h2>Product inventory</h2>
+
+    {% if error %}
+      <p class="errornote">{{ error }}</p>
+    {% else %}
+      <p>
+        Showing {{ filtered_count }} of {{ total_count }} products.
+      </p>
+
+      <form method="get" style="margin: 1rem 0;">
+        <label for="id_q">Search</label>
+        <input
+          type="search"
+          name="q"
+          id="id_q"
+          value="{{ query }}"
+          placeholder="Search ID, brand, model or category"
+        >
+
+        <label for="id_category">Category</label>
+        <select name="category" id="id_category">
+          <option value="">All categories</option>
+          {% for item in categories %}
+            <option value="{{ item }}" {% if item == selected_category %}selected{% endif %}>
+              {{ item }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <label for="id_brand">Brand</label>
+        <select name="brand" id="id_brand">
+          <option value="">All brands</option>
+          {% for item in brands %}
+            <option value="{{ item }}" {% if item == selected_brand %}selected{% endif %}>
+              {{ item }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="button">Filter</button>
+        <a href="{% url 'secure_admin:inventory' %}">Clear</a>
+      </form>
+
+      <div class="results">
+        <table id="result_list">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Photo</th>
+              <th scope="col">Category</th>
+              <th scope="col">Brand</th>
+              <th scope="col">Model</th>
+              <th scope="col">Variant</th>
+              <th scope="col">MRP</th>
+              <th scope="col">Selling price</th>
+              <th scope="col">Photos</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for product in products %}
+              <tr>
+                <td>{{ product.id }}</td>
+                <td>
+                  {% if product.photo %}
+                    <a href="{{ product.photo }}" target="_blank" rel="noopener">
+                      <img
+                        src="{{ product.photo }}"
+                        alt="{{ product.brand }} {{ product.model }}"
+                        style="width: 54px; height: 54px; object-fit: contain;"
+                      >
+                    </a>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+                <td>{{ product.category|default:"—" }}</td>
+                <td>{{ product.brand|default:"—" }}</td>
+                <td>{{ product.model|default:"—" }}</td>
+                <td>
+                  {% if product.variants %}
+                    {% for variant in product.variants %}
+                      {{ variant.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+                <td>{{ product.mrp|default:"—" }}</td>
+                <td>{{ product.price|default:"—" }}</td>
+                <td>{{ product.photo_count }}</td>
+                <td>{{ product.created_at|default:"—" }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="10">No products found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if page_obj.has_other_pages %}
+        <p class="paginator">
+          {% if page_obj.has_previous %}
+            <a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&brand={{ selected_brand|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
+          {% endif %}
+
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+          {% if page_obj.has_next %}
+            <a href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&brand={{ selected_brand|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+          {% endif %}
+        </p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

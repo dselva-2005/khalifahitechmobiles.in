@@ -1,3 +1,4 @@
+
 from django.http import JsonResponse
 
 from core.services.auth import is_admin_authenticated
@@ -71,6 +72,15 @@ def banners_api(request):
             status=400,
         )
 
+    # Retrieve the previous banner URL before replacing it.
+    previous = fetch_banners()
+
+    previous_url = (
+        previous["data"].get(banner_id)
+        if previous["success"]
+        else None
+    )
+
     try:
         saved = banner_uploads.save(
             uploaded_file,
@@ -86,9 +96,11 @@ def banners_api(request):
             status=400,
         )
 
+    # Update the banner URL in Supabase.
     result = update_banner(banner_id, saved["url"])
 
     if not result["success"]:
+        # Roll back the newly uploaded image.
         banner_uploads.delete(saved["path"])
 
         return JsonResponse(
@@ -97,6 +109,14 @@ def banners_api(request):
                 "message": result["message"],
             },
             status=result["status"],
+        )
+
+    # Database update succeeded. Remove the previous local image.
+    if previous_url and previous_url != saved["url"]:
+        banner_uploads.delete_by_url(
+            previous_url,
+            request,
+            banner_id,
         )
 
     return JsonResponse(

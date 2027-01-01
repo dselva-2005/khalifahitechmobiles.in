@@ -1,0 +1,298 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{% static 'assets/css/admin-forms.css' %}" rel="stylesheet">
+    <style>
+        .product-create-page {
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        .product-create-page h2 {
+            color: var(--body-fg);
+        }
+        .product-create-page .form-section {
+            background: var(--body-bg);
+        }
+        .product-create-page .form-section h4 {
+            color: var(--link-fg);
+        }
+        .product-create-page .form-control,
+        .product-create-page .form-select {
+            max-width: 100%;
+        }
+        .product-create-page #status-message {
+            overflow-wrap: anywhere;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container panel-card product-create-page">
+        <h2>{% if is_edit %}Edit Product #{{ product_id }}{% else %}Add New Product{% endif %}</h2>
+
+        <form id="upload-form" method="post" action="{% if is_edit %}/admin/edit-product/{{ product_id }}/{% else %}/admin/add-product/{% endif %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if is_edit and form.errors %}
+                <div class="alert alert-danger" role="alert">
+                    <strong>Please correct the following errors:</strong>
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-section">
+                <h4>Basic Information</h4>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="category" class="form-label">Category *</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="" disabled {% if not product.category %}selected{% endif %}>-- Select Category --</option>
+                            <option value="Mobile" {% if product.category == "Mobile" %}selected{% endif %}>Mobile</option>
+                            <option value="Tablet" {% if product.category == "Tablet" %}selected{% endif %}>Tablet</option>
+                            <option value="TV" {% if product.category == "TV" %}selected{% endif %}>TV</option>
+                            <option value="Smartwatch" {% if product.category == "Smartwatch" %}selected{% endif %}>Smartwatch</option>
+                            <option value="AC" {% if product.category == "AC" %}selected{% endif %}>AC</option>
+                            <option value="Washing Machine" {% if product.category == "Washing Machine" %}selected{% endif %}>Washing Machine</option>
+                            <option value="Fridge" {% if product.category == "Fridge" %}selected{% endif %}>Fridge</option>
+                            <option value="Home Theater" {% if product.category == "Home Theater" %}selected{% endif %}>Home Theater</option>
+                            <option value="Water Heater" {% if product.category == "Water Heater" %}selected{% endif %}>Water Heater</option>
+                            <option value="Water Purifier" {% if product.category == "Water Purifier" %}selected{% endif %}>Water Purifier</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="brand-select" class="form-label">Brand *</label>
+                        <select class="form-select" id="brand-select" name="brand" required>
+                            <option value="" disabled>-- Select or Type Brand --</option>
+                            {% for brand in brands %}
+                                <option value="{{ brand }}" {% if product.brand == brand %}selected{% endif %}>{{ brand }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="model" class="form-label">Model *</label>
+                        <input type="text" class="form-control" id="model" name="model" required value="{{ product.model|default_if_none:'' }}">
+                    </div>
+                    <div class="col-12">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" placeholder="Enter product details, features, etc.">{{ product.description|default_if_none:"" }}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" id="specifications-section">
+                <h4>Specifications (Mobile Only)</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="color" class="form-label">Color</label>
+                        <input type="text" class="form-control" id="color" name="color" value="{{ product.Color|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="processor" class="form-label">Processor</label>
+                        <input type="text" class="form-control" id="processor" name="processor" value="{{ product.processor|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="rearcamera" class="form-label">Rear Camera</label>
+                        <input type="text" class="form-control" id="rearcamera" name="rearcamera" value="{{ product.rearcamera|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="frontcamera" class="form-label">Front Camera</label>
+                        <input type="text" class="form-control" id="frontcamera" name="frontcamera" value="{{ product.frontcamera|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="display" class="form-label">Display</label>
+                        <input type="text" class="form-control" id="display" name="display" value="{{ product.display|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="battery" class="form-label">Battery</label>
+                        <input type="text" class="form-control" id="battery" name="battery" value="{{ product.battery|default_if_none:'' }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" id="ram-variants-section">
+                <h4>RAM &amp; Price Variants (Mobile Only)</h4>
+                <div class="row g-3 mb-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="ram1" class="form-label">Variant / RAM Option 1</label>
+                        <input type="text" class="form-control" id="ram1" name="ram1" placeholder="e.g., 8GB/256GB" value="{{ product.ram1|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ram1mrp" class="form-label">MRP (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="ram1mrp" name="ram1mrp" value="{{ product.ram1mrp|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ram1khalifa" class="form-label">Offer Price (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="ram1khalifa" name="ram1khalifa" value="{{ product.ram1khalifa|default_if_none:'' }}">
+                    </div>
+                </div>
+                <div class="row g-3 mb-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="ram2" class="form-label">Variant / RAM Option 2</label>
+                        <input type="text" class="form-control" id="ram2" name="ram2" value="{{ product.ram2|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ram2mrp" class="form-label">MRP (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="ram2mrp" name="ram2mrp" value="{{ product.ram2mrp|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ram2khalifa" class="form-label">Offer Price (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="ram2khalifa" name="ram2khalifa" value="{{ product.ram2khalifa|default_if_none:'' }}">
+                    </div>
+                </div>
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="ram3" class="form-label">Variant / RAM Option 3</label>
+                        <input type="text" class="form-control" id="ram3" name="ram3" value="{{ product.ram3|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ram3mrp" class="form-label">MRP (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="ram3mrp" name="ram3mrp" value="{{ product.ram3mrp|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="ram3khalifa" class="form-label">Offer Price (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="ram3khalifa" name="ram3khalifa" value="{{ product.ram3khalifa|default_if_none:'' }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" id="simple-pricing-section" hidden>
+                <h4>Pricing (Non-Mobile Categories)</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="simple_mrp" class="form-label">MRP (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="simple_mrp" name="simple_mrp" value="{{ product.mrptext|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="simple_price" class="form-label">Discount Price (₹)</label>
+                        <input type="number" step="0.01" class="form-control" id="simple_price" name="simple_price" value="{{ product.pricetext|default_if_none:'' }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h4>Photos (Max 5)</h4>
+                <div class="mb-3">
+                    <label for="photo" class="form-label">Select Photos (Up to 5) *</label>
+                    <input type="file" class="form-control" id="photo"
+                           accept="image/jpeg,image/png,image/webp,image/gif"
+                           multiple {% if is_edit %}name="photo"{% else %}required{% endif %}>
+                    <span class="file-info" id="photo-info"></span>
+                    {% if is_edit %}
+                        <small class="form-text text-muted">
+                            Existing photos are kept unless you select Remove. You can add more photos.
+                        </small>
+                    {% endif %}
+                </div>
+                <div id="photo-preview">
+                    {% for slot in photo_slots %}
+                        <div class="photo-item existing-photo" data-photo-key="{{ slot.key }}">
+                            <img src="{{ slot.url }}" alt="Existing product photo">
+                            <div class="photo-number">{{ forloop.counter }}</div>
+                            {% if is_edit %}
+                                <label class="form-check">
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           name="remove_{{ slot.key }}"
+                                           value="on"
+                                           {% if slot.key in removed_photo_keys %}checked{% endif %}>
+                                    <span class="form-check-label">Remove</span>
+                                </label>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <small class="form-text text-muted">
+                    Select up to 5 images in total.
+                </small>
+            </div>
+
+            <div class="form-section">
+                <h4>Offers &amp; EMI</h4>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="instantterms" class="form-label">Instant Offer Terms</label>
+                        <input type="text" class="form-control" id="instantterms" name="instantterms" value="{{ product.instantterms|default_if_none:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="cashbackterms" class="form-label">Cashback Offer Terms</label>
+                        <input type="text" class="form-control" id="cashbackterms" name="cashbackterms" value="{{ product.cashbackterms|default_if_none:'' }}">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">EMI Available?</label>
+                    <div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="emi" id="emi_yes" value="yes" {% if product.emi == "yes" %}checked{% endif %}>
+                            <label class="form-check-label" for="emi_yes">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="emi" id="emi_no" value="no" {% if not product.emi or product.emi != "yes" %}checked{% endif %}>
+                            <label class="form-check-label" for="emi_no">No</label>
+                        </div>
+                    </div>
+                </div>
+                <div id="emi-details-section" hidden>
+                    <h5>EMI Details</h5>
+                    <div class="row g-3 mb-2 align-items-end">
+                        <label class="col-sm-2 col-form-label">3 Mo</label>
+                        <div class="col-sm-5"><input type="text" class="form-control" name="3mi" placeholder="Interest Info" value="{{ product.3mi|default_if_none:'' }}"></div>
+                        <div class="col-sm-5"><input type="number" step="0.01" class="form-control" name="3memi" placeholder="Monthly EMI (₹)" value="{{ product.3memi|default_if_none:'' }}"></div>
+                    </div>
+                    <div class="row g-3 mb-2 align-items-end">
+                        <label class="col-sm-2 col-form-label">6 Mo</label>
+                        <div class="col-sm-5"><input type="text" class="form-control" name="6mi" placeholder="Interest Info" value="{{ product.6mi|default_if_none:'' }}"></div>
+                        <div class="col-sm-5"><input type="number" step="0.01" class="form-control" name="6memi" placeholder="Monthly EMI (₹)" value="{{ product.6memi|default_if_none:'' }}"></div>
+                    </div>
+                    <div class="row g-3 mb-2 align-items-end">
+                        <label class="col-sm-2 col-form-label">9 Mo</label>
+                        <div class="col-sm-5"><input type="text" class="form-control" name="9mi" placeholder="Interest Info" value="{{ product.9mi|default_if_none:'' }}"></div>
+                        <div class="col-sm-5"><input type="number" step="0.01" class="form-control" name="9memi" placeholder="Monthly EMI (₹)" value="{{ product.9memi|default_if_none:'' }}"></div>
+                    </div>
+                    <div class="row g-3 mb-2 align-items-end">
+                        <label class="col-sm-2 col-form-label">12 Mo</label>
+                        <div class="col-sm-5"><input type="text" class="form-control" name="12mi" placeholder="Interest Info" value="{{ product.12mi|default_if_none:'' }}"></div>
+                        <div class="col-sm-5"><input type="number" step="0.01" class="form-control" name="12memi" placeholder="Monthly EMI (₹)" value="{{ product.12memi|default_if_none:'' }}"></div>
+                    </div>
+                    <div class="row g-3 mb-2 align-items-end">
+                        <label class="col-sm-2 col-form-label">18 Mo</label>
+                        <div class="col-sm-5"><input type="text" class="form-control" name="18mi" placeholder="Interest Info" value="{{ product.18mi|default_if_none:'' }}"></div>
+                        <div class="col-sm-5"><input type="number" step="0.01" class="form-control" name="18memi" placeholder="Monthly EMI (₹)" value="{{ product.18memi|default_if_none:'' }}"></div>
+                    </div>
+                    <div class="row g-3 mb-2 align-items-end">
+                        <label class="col-sm-2 col-form-label">24 Mo</label>
+                        <div class="col-sm-5"><input type="text" class="form-control" name="24mi" placeholder="Interest Info" value="{{ product.24mi|default_if_none:'' }}"></div>
+                        <div class="col-sm-5"><input type="number" step="0.01" class="form-control" name="24memi" placeholder="Monthly EMI (₹)" value="{{ product.24memi|default_if_none:'' }}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg" id="submit-button">
+                    {% if is_edit %}Save Changes{% else %}Upload Product{% endif %}
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <div id="status-message" class="mt-3"></div>
+        </form>
+    </div>
+
+
+{% endblock %}
+
+{% block extrajs %}
+    {{ block.super }}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    {% if not is_edit %}
+        <script src="{% static 'assets/js/admin-product-create.js' %}"></script>
+    {% endif %}
+{% endblock %}

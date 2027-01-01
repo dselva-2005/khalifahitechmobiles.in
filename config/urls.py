@@ -15,22 +15,15 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
-from django.contrib import admin
+from core.admin_site import admin_site
 from django.urls import include, path, re_path
 
 from storefront import views as storefront_views
-from core import views as core_views
 from legacy_api import banner_views
 
 
 urlpatterns = [
-    # Original admin dashboard
-    path("admin/", core_views.admin_dashboard, name="admin-dashboard"),
-    path("admin/upload.html", core_views.admin_upload, name="admin-upload"),
-    path("admin/inventory.html", core_views.admin_inventory, name="admin-inventory"),
-    path("admin/banners.html", core_views.admin_banners, name="admin-banners"),
-    # Django's built-in admin
-    path("django-admin/", admin.site.urls),
+    path("admin/", admin_site.urls),
     # APIs
     path("api/auth/", include("core.auth_urls")),
     path("api/stock/", include("inventory.urls")),

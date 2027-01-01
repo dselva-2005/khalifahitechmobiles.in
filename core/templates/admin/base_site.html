@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+
+{% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'secure_admin:index' %}">
+    Khalifahi Tech Mobiles Administration
+  </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}
+<a href="{% url 'secure_admin:inventory' %}" style="margin-left: 1rem;">
+  Product inventory
+</a>
+{% endblock %}
