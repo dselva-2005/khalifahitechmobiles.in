@@ -1,0 +1,119 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<div id="content-main">
+    <div class="module">
+        <h2>Website Banners</h2>
+        <p>Replace the images displayed on your website.</p>
+    </div>
+
+    <div class="banner-admin-grid">
+        {% for banner in "123" %}
+        <section class="module banner-admin-card" id="card-banner{{ banner }}">
+            <h2>Banner {{ banner }}</h2>
+
+            <div class="banner-preview">
+                <img
+                    id="banner{{ banner }}-img"
+                    class="banner-preview-image placeholder"
+                    alt="Banner {{ banner }} preview"
+                >
+            </div>
+
+            <form
+                class="upload-form"
+                data-banner-id="banner{{ banner }}"
+                enctype="multipart/form-data"
+            >
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <label for="banner{{ banner }}-file">
+                        Replace image
+                    </label>
+                    <input
+                        type="file"
+                        id="banner{{ banner }}-file"
+                        accept="image/jpeg,image/png,image/gif,image/webp"
+                        required
+                    >
+                </div>
+
+                <div class="submit-row">
+                    <button type="submit" class="default">
+                        Replace Image
+                    </button>
+                </div>
+
+                <p class="banner-status" aria-live="polite"></p>
+            </form>
+        </section>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+.banner-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.banner-admin-card {
+    min-width: 0;
+}
+
+.banner-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 12px;
+    margin: 12px 0;
+    background: var(--darkened-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.banner-preview-image {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+}
+
+.banner-preview-image.placeholder {
+    min-height: 120px;
+}
+
+.banner-preview-image.placeholder::after {
+    content: "No banner image available";
+}
+
+.banner-status {
+    min-height: 1.5em;
+    margin: 8px 0 0;
+}
+
+.banner-status.success {
+    color: var(--success-fg);
+}
+
+.banner-status.error {
+    color: var(--error-fg);
+}
+
+.banner-status.info {
+    color: var(--body-fg);
+}
+</style>
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script src="{% static 'assets/js/admin-banners.js' %}" defer></script>
+{% endblock %}

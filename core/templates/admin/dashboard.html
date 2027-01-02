@@ -1,0 +1,98 @@
+
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+<div id="content-main">
+
+    <div class="module">
+        <h2>Store Management</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Store Management</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">
+                    <a href="{% url 'secure_admin:inventory' %}">
+                        Inventory
+                    </a>
+                </th>
+                <td>Manage existing products, stock information and images.</td>
+            </tr>
+
+            <tr>
+                <th scope="row">
+                    <a href="{% url 'secure_admin:product-create' %}">
+                        Add Product
+                    </a>
+                </th>
+                <td>Add a new product to the store.</td>
+            </tr>
+
+            <tr>
+                <th scope="row">
+                    <a href="{% url 'secure_admin:banners' %}">
+                        Banner Management
+                    </a>
+                </th>
+                <td>Manage the three website banners.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    </div>
+
+    {% if app_list %}
+        {% for app in app_list %}
+            <div class="module">
+                <table>
+                    <caption>
+                        <a href="{{ app.app_url }}" class="section">
+                            {{ app.name }}
+                        </a>
+                    </caption>
+
+                    {% for model in app.models %}
+                        <tr>
+                            <th scope="row">
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}">
+                                        {{ model.name }}
+                                    </a>
+                                {% else %}
+                                    {{ model.name }}
+                                {% endif %}
+                            </th>
+
+                            <td>
+                                {% if model.add_url %}
+                                    <a href="{{ model.add_url }}"
+                                       class="addlink">
+                                        Add
+                                    </a>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}"
+                                       class="changelink">
+                                        Manage
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+{% endblock %}
+

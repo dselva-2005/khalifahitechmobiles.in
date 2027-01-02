@@ -34,7 +34,14 @@
                 (resource instanceof Request ? resource.headers : undefined)
             );
 
-            headers.set("X-CSRFToken", getCookie("csrftoken"));
+            const csrfToken =
+                document.querySelector(
+                    '#csrf-token-form [name="csrfmiddlewaretoken"]'
+                )?.value || getCookie("csrftoken");
+
+            if (csrfToken) {
+                headers.set("X-CSRFToken", csrfToken);
+            }
 
             options = {
                 ...options,

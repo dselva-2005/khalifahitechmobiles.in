@@ -33,7 +33,7 @@
 
     function initializeBrandSelect2() {
         $(brandSelect).select2({
-            theme: 'bootstrap-5',
+            theme: 'default',
             placeholder: '-- Select or Type Brand --',
             width: '100%',
             tags: true,
@@ -254,7 +254,7 @@
                 );
             }
 
-            const response = await fetch('/django-admin/add-product/', {
+            const response = await fetch(uploadForm.action, {
                 method: 'POST',
                 body: finalFormData,
                 credentials: 'same-origin',

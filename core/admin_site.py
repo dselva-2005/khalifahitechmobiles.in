@@ -3,12 +3,14 @@ from django.contrib.admin import AdminSite
 from django.http import HttpResponseRedirect
 from django.template.response import TemplateResponse
 from django.urls import path
+from legacy_api.admin_views import banner_management
 
 
 class SecureAdminSite(AdminSite):
     site_header = "Khalifahi Tech Mobiles Administration"
     site_title = "Khalifahi Admin"
     index_title = "Administration"
+    index_template = "admin/dashboard.html"
 
     def has_permission(self, request):
         user = request.user
@@ -19,15 +21,6 @@ class SecureAdminSite(AdminSite):
         email = (user.email or "").strip().casefold()
         return bool(email and email in settings.DJANGO_ADMIN_EMAILS)
 
-    def login(self, request, extra_context=None):
-        return TemplateResponse(
-            request,
-            "admin/login.html",
-            {
-                "title": "Administrator Login",
-                "site_header": self.site_header,
-            },
-        )
 
     def get_urls(self):
         from inventory.admin_views import inventory_list
@@ -49,6 +42,11 @@ class SecureAdminSite(AdminSite):
                 "edit-product/<str:product_id>/",
                 self.admin_view(product_edit),
                 name="product-edit",
+            ),
+            path(
+                "banners/",
+                self.admin_view(banner_management),
+                name="banners",
             ),
         ]
         return custom_urls + super().get_urls()

@@ -61,6 +61,7 @@
               <th scope="col">Selling price</th>
               <th scope="col">Photos</th>
               <th scope="col">Date</th>
+              <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -96,6 +97,11 @@
                 <td>{{ product.price|default:"—" }}</td>
                 <td>{{ product.photo_count }}</td>
                 <td>{{ product.created_at|default:"—" }}</td>
+                <td>
+                    <a href="{% url 'secure_admin:product-edit' product.id %}">
+                        Edit
+                    </a>
+                </td>
               </tr>
             {% empty %}
               <tr>

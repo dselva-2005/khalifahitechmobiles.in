@@ -19,6 +19,9 @@
 </head>
 
 <body>
+<form id="csrf-token-form" hidden>
+    {% csrf_token %}
+</form>
     <div class="splash" id="splash">
         <div class="splash-content">
             <img src="{% static 'logo.png' %}" alt="Khalifa Hi-Tech Mobiles" class="splash-logo">

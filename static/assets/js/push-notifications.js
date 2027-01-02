@@ -41,18 +41,10 @@
         hidePrompt();
     }
 
-    function getCookie(name) {
-        const cookies = document.cookie.split(";");
-
-        for (const cookie of cookies) {
-            const [key, ...value] = cookie.trim().split("=");
-
-            if (key === name) {
-                return decodeURIComponent(value.join("="));
-            }
-        }
-
-        return null;
+    function getCsrfToken() {
+        return document.querySelector(
+            '#csrf-token-form [name="csrfmiddlewaretoken"]'
+        )?.value || null;
     }
 
     function urlBase64ToUint8Array(base64String) {
@@ -87,7 +79,7 @@
     }
 
     async function saveSubscription(subscription) {
-        const csrfToken = getCookie("csrftoken");
+        const csrfToken = getCsrfToken();
 
         if (!csrfToken) {
             throw new Error("CSRF token not found. Refresh the page and try again.");

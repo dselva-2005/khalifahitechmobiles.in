@@ -1,0 +1,178 @@
+/* This stylesheet is loaded only on the product form page. */
+body {
+    background: var(--body-bg);
+    color: var(--body-fg);
+}
+
+.product-create-page {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 30px;
+    color: var(--body-fg);
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+}
+
+.product-create-page h2,
+.product-create-page h4 {
+    color: var(--body-fg);
+}
+
+.product-create-page .form-section {
+    background: var(--darkened-bg);
+    border: 1px solid var(--border-color);
+}
+
+.product-create-page .form-section h4 {
+    color: var(--body-fg);
+    border-bottom-color: var(--border-color);
+}
+
+.product-create-page label,
+.product-create-page .form-label,
+.product-create-page .form-check-label {
+    color: var(--body-fg);
+}
+
+.product-create-page .form-control,
+.product-create-page .form-select,
+.product-create-page input[type="text"],
+.product-create-page input[type="number"],
+.product-create-page input[type="file"],
+.product-create-page textarea,
+.product-create-page select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 38px;
+    padding: 7px 10px;
+    color: var(--body-fg);
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.product-create-page textarea {
+    min-height: 90px;
+}
+
+.product-create-page input:focus,
+.product-create-page textarea:focus,
+.product-create-page select:focus {
+    outline: 2px solid var(--link-fg);
+    outline-offset: 1px;
+}
+
+.product-create-page input::placeholder,
+.product-create-page textarea::placeholder {
+    color: var(--body-quiet-color);
+    opacity: 1;
+}
+
+.product-create-page .form-text,
+.product-create-page .text-muted,
+.product-create-page .file-info {
+    color: var(--body-quiet-color) !important;
+}
+
+.product-create-page .form-check-input {
+    accent-color: var(--link-fg);
+}
+
+.product-create-page .btn-primary {
+    color: #fff;
+    background: var(--button-bg);
+    border-color: var(--button-bg);
+}
+
+.product-create-page .btn-primary:hover {
+    background: var(--button-hover-bg);
+    border-color: var(--button-hover-bg);
+}
+
+.product-create-page .btn-primary:disabled {
+    opacity: 0.65;
+}
+
+.product-create-page .select2-container {
+    width: 100% !important;
+}
+
+.product-create-page .select2-container--default
+.select2-selection--single {
+    min-height: 38px;
+    color: var(--body-fg);
+    background: var(--body-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.product-create-page .select2-container--default
+.select2-selection--single .select2-selection__rendered {
+    line-height: 36px;
+    padding-left: 10px;
+    color: var(--body-fg);
+}
+
+.product-create-page .select2-container--default
+.select2-selection--single .select2-selection__arrow {
+    height: 36px;
+}
+
+.product-create-page .select2-dropdown {
+    color: var(--body-fg);
+    background: var(--body-bg);
+    border-color: var(--border-color);
+}
+
+.product-create-page .select2-results__option {
+    color: var(--body-fg);
+    background: var(--body-bg);
+}
+
+.product-create-page .select2-container--default
+.select2-results__option--highlighted[aria-selected] {
+    color: var(--body-fg);
+    background: var(--selected-bg);
+}
+
+.product-create-page .select2-search__field {
+    color: var(--body-fg);
+    background: var(--body-bg);
+    border-color: var(--border-color);
+}
+
+.product-create-page .photo-item img {
+    border-color: var(--border-color);
+}
+
+.product-create-page .photo-number {
+    background: var(--button-bg);
+}
+
+.product-create-page #status-message {
+    overflow-wrap: anywhere;
+}
+
+.product-create-page .text-danger {
+    color: var(--error-fg) !important;
+}
+
+/* Django's base stylesheet does not define --success-fg. */
+.product-create-page .text-success {
+    color: var(--link-fg) !important;
+}
+
+.product-create-page .alert-danger {
+    color: var(--body-fg);
+    background: var(--darkened-bg);
+    border: 1px solid var(--error-fg);
+}
+
+@media (max-width: 767px) {
+    .product-create-page {
+        margin: 12px 0;
+        padding: 16px;
+    }
+}
