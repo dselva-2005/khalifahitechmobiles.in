@@ -182,6 +182,7 @@ class NotificationAdmin(AllowlistedModelAdmin):
 @admin.register(PushSubscription, site=admin_site)
 class PushSubscriptionAdmin(AllowlistedModelAdmin):
 
+    actions = ("delete_inactive_subscriptions",)
     def has_add_permission(self, request):
         return False
 
