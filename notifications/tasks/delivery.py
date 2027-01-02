@@ -1,3 +1,4 @@
+
 from datetime import timedelta
 
 import requests
@@ -139,7 +140,10 @@ def process_pending_deliveries(batch_size=50):
 
     deliveries = (
         NotificationDelivery.objects
-        .filter(status=NotificationDelivery.Status.PENDING)
+        .filter(
+            status=NotificationDelivery.Status.PENDING,
+            subscription__is_active=True,
+        )
         .filter(
             Q(next_attempt_at__isnull=True)
             | Q(next_attempt_at__lte=now)

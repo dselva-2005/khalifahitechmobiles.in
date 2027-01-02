@@ -3,6 +3,7 @@ from django.contrib import admin, messages
 from core.admin_site import admin_site
 from django.db import transaction
 from django.db.models import Count, Q
+from django.utils.translation import ngettext
 
 from notifications.models import (
     Notification,
@@ -214,6 +215,27 @@ class PushSubscriptionAdmin(AllowlistedModelAdmin):
     @admin.display(description="Push endpoint")
     def endpoint_preview(self, obj):
         return obj.endpoint[:65] + "..."
+
+    @admin.action(description="Delete selected inactive subscriptions")
+    def delete_inactive_subscriptions(self, request, queryset):
+        deleted_count, _ = queryset.filter(is_active=False).delete()
+
+        if deleted_count:
+            self.message_user(
+                request,
+                ngettext(
+                    "%(count)d inactive subscription and its related records deleted.",
+                    "%(count)d inactive subscriptions and their related records deleted.",
+                    deleted_count,
+                ) % {"count": deleted_count},
+                messages.SUCCESS,
+            )
+        else:
+            self.message_user(
+                request,
+                "No inactive subscriptions were selected.",
+                messages.WARNING,
+            )
 
 
 @admin.register(NotificationDelivery, site=admin_site)
